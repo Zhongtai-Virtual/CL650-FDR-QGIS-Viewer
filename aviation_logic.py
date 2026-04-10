@@ -146,7 +146,7 @@ def generate_failure_label(feature, parent):
     return f'<div style="color: red;">{" ".join(failures)}</div>'
 
 def _fail(feature, parent):
-    return any([int(feature[field]) == 1 for field in FAILURE_FIELDS])
+    return any(int(feature[field]) == 1 for field in FAILURE_FIELDS)
 
 @qgsfunction(args='auto', group='Aviation')
 def fail(feature, parent):
@@ -201,6 +201,7 @@ def decode_fcc_fma(feature, parent):
         sub_val = int(feature[f'FCC{fcc}Submodes'])
         ap_val = int(feature[f'FCC{fcc}APOn'])
         fd_val = int(feature[f'FCC{fcc}FDOn'])
+        alt_sel = int(feature[f'FCC{fcc}AltSelFt'])
 
         l_act_str = lat_map[lat_act] if 0 <= lat_act < len(lat_map) else "    "
         v_act_str = vert_map[vert_act] if 0 <= vert_act < len(vert_map) else "    "
@@ -263,8 +264,7 @@ def decode_fcc_fma(feature, parent):
         else:
             line2 = f'<div style="{style_base} color: {c_act};">{l_act_str:>11} | {ap} | {v_act_str:<12}</div>'
 
-
-        line1 = f'<div style="{style_base} color: {c_arm}">SUB: {sub_str}</div>'
+        line1 = f'<div style="{style_base} color: {c_arm}">Alt_sel{fcc}: {alt_sel}ft SUB: {sub_str}</div>'
         line3 = f'<div style="{style_base} color: {c_arm};">{l_arm_str:>11}   {arrow}   {v_arm_str:<12}</div>'
 
         return f'{line1}{line2}{line3}'
